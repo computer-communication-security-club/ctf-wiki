@@ -1,23 +1,56 @@
-/* starlight-theme-black-ийн sidebar хэт сул зайтай тул нягтруулна.
-   Theme-ийн scoped style-ыг давахын тулд class-ыг давхарлав. */
-.container-sidebar-entry.container-sidebar-entry {
+/* Sidebar (starlight-theme-black, `sidebar.useDropdowns`):
+   Ангилал (Pwn, Web, Crypto) > сэдэв (Userland, Kernel) > дэд сэдэв (Stack, Heap).
+   Theme-ийнх хэт сул зайтай, түвшин ялгагдахгүй байсан тул нягтруулж, түвшин бүрийг ялгав.
+   Theme-ийн scoped style-ыг давахын тулд :not(#_) ашиглав. */
+.container-sidebar-entry:not(#_) {
   padding: 0.25rem 0.5rem;
 }
-.container-sidebar-entry.container-sidebar-entry.first {
+.container-sidebar-entry.first:not(#_) {
   padding-top: 0.75rem;
 }
-.container-sidebar-entry.container-sidebar-entry + .container-sidebar-entry {
-  margin-top: 0.5rem;
-}
-.entry-title.entry-title {
+.entry-title:not(#_) {
   height: 1.75rem;
 }
-.container-group-link.container-group-link {
+.accordion-content:not(#_) {
   gap: 0;
 }
-.entry-link.entry-link {
+.entry-link:not(#_) {
   height: 1.75rem;
   padding-block: 0.25rem;
+}
+summary.entry-title:hover {
+  color: var(--foreground);
+}
+
+/* 1-р түвшин: ангилал */
+.top-level > li > .container-sidebar-entry > .entry-title:not(#_) {
+  color: var(--foreground);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.top-level > li + li {
+  margin-top: 0.75rem;
+}
+/* 2-р түвшин: сэдэв. 3-р түвшин нь theme-ийн саарал өнгөтэй үлдэнэ. */
+.top-level > li > .container-sidebar-entry > .accordion-content > ul > li > .container-sidebar-entry > .entry-title:not(#_) {
+  color: var(--foreground);
+  font-weight: 600;
+}
+/* Үүрлэсэн бүлэг нэмэлт padding-гүй, агуулга нь зүүн талдаа шугамтай */
+.accordion-content .container-sidebar-entry:not(#_) {
+  padding: 0;
+  margin-top: 0.125rem;
+}
+/* Бүх түвшний агуулга (ангиллынх ч) догол мөр, зүүн шугамтай */
+.accordion-content:not(#_) {
+  margin-inline-start: 0.5rem;
+  padding-inline-start: 0.25rem;
+  border-inline-start: 1px solid var(--border);
+}
+.accordion-content .caret:not(#_) {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 /* Aside (:::note, :::tip, :::caution, :::danger): theme нь бүхэлд нь өнгөөр будаж байсан.
@@ -51,11 +84,18 @@
 .sl-markdown-content h2:not(#_) {
   font-size: 1.5rem;
   line-height: 2rem;
+}
+/* Зааглах шугамыг h2 биш, wrapper дээр тавина: wrapper нь гарчгийн текстийн өргөнтэй
+   (fit-content) тул шугам богино гардаг байсан. */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(#_) {
+  width: 100%;
   margin-top: 2.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
 }
 .sl-markdown-content h3:not(#_) {
   font-size: 1.2rem;
+}
+.sl-markdown-content .sl-heading-wrapper.level-h3:not(#_) {
   margin-top: 2rem;
 }
