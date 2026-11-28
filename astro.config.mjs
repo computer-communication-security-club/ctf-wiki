@@ -64,12 +64,9 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/computer-communication-security-club/ctf-wiki' }],
       sidebar: [
         // Ангилал (Pwn, Web, Crypto) > сэдэв (Userland) > дэд сэдэв (Stack, Heap). Илүү гүн бүү үүрлэ.
-        // pwn/basics/*, pwn/tools/* sidebar-т байхгүй; Pwn-ийн Тойм (pwn/index.md) хуудаснаас холбогдоно.
-        // Ангилал, сэдэв бүр эхэндээ бүх хуудсаа жагсаасан «Тойм» (index.md) хуудастай.
+        // pwn/basics/*, pwn/tools/* sidebar-т байхгүй; бусад хуудаснаас холбоосоор хүрнэ.
         { label: 'Pwn', items: [
-          { label: 'Тойм', slug: 'pwn' },
           { label: 'Userland', items: [
-            { label: 'Тойм', slug: 'pwn/userland' },
             { label: 'Stack', items: [
               { label: 'ret2text', slug: 'pwn/userland/ret2text' },
               { label: 'ret2shellcode', slug: 'pwn/userland/ret2shellcode' },
