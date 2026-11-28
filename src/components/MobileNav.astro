@@ -1,0 +1,44 @@
+---
+// starlight-theme-black-ийн MobileNav-ыг орлоно (astro.config.mjs дахь `mobileNavOverride`).
+// Theme-ийнх зөвхөн нэг түвшний бүлгийн шууд холбоосыг харуулдаг тул Pwn > Userland > Stack
+// шиг үүрлэсэн sidebar хоосон гардаг байсан. Энэ нь бүх түвшнийг рекурсив харуулна.
+import MobileNavGroup from './MobileNavGroup.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="mobile-nav">
+  <div class="mobile-nav-content">
+    <MobileNavGroup entries={sidebar} depth={0} />
+  </div>
+</div>
+
+<style>
+  :global([data-mobile-menu-expanded]) {
+    --black-menu-visibility: visible;
+  }
+
+  .mobile-nav {
+    visibility: var(--black-menu-visibility, hidden);
+    display: flex;
+    position: fixed;
+    top: var(--sl-nav-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--sl-z-index-navbar) + 2);
+    background-color: color-mix(in oklab, var(--background) 90%, transparent);
+    backdrop-filter: blur(8px);
+    flex-direction: column;
+  }
+
+  .mobile-nav-content {
+    overflow-y: auto;
+    padding: 1.5rem 1rem 3rem;
+    height: 100%;
+  }
+
+  .mobile-nav-content::-webkit-scrollbar {
+    width: 0;
+  }
+</style>

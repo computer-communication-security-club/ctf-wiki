@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeBlack from 'starlight-theme-black';
@@ -23,8 +24,22 @@ const ansiColors = {
 // (`astro build`)-д sidebar-аас нууна. (Хуудас өөрөө build хэвээр тул URL-аар нээгдэнэ.)
 const hideExperimental = process.argv.includes('build');
 
+// starlight-theme-black-ийн mobile цэс зөвхөн нэг түвшин харуулдаг тул (Pwn > Userland > Stack
+// хоосон гарна) түүний `./MobileNav.astro` import-ыг өөрийн рекурсив хувилбараар солино.
+// Theme-ийг шинэчилсний дараа mobile цэс ажиллаж байгааг шалгаарай.
+const mobileNavOverride = {
+  name: 'ctf-wiki:mobile-nav-override',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source === './MobileNav.astro' && importer?.includes('starlight-theme-black')) {
+      return fileURLToPath(new URL('./src/components/MobileNav.astro', import.meta.url));
+    }
+  },
+};
+
 export default defineConfig({
   site: 'https://ctf-wiki.sict-ccs.club',
+  vite: { plugins: [mobileNavOverride] },
   integrations: [
     starlight({
       title: 'CTF Wiki',
@@ -49,9 +64,12 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/computer-communication-security-club/ctf-wiki' }],
       sidebar: [
         // Ангилал (Pwn, Web, Crypto) > сэдэв (Userland) > дэд сэдэв (Stack, Heap). Илүү гүн бүү үүрлэ.
-        // pwn/basics/*, pwn/tools/* хуудсууд sidebar-т байхгүй ч URL-аар нээгдэнэ
+        // pwn/basics/*, pwn/tools/* sidebar-т байхгүй; Pwn-ийн Тойм (pwn/index.md) хуудаснаас холбогдоно.
+        // Ангилал, сэдэв бүр эхэндээ бүх хуудсаа жагсаасан «Тойм» (index.md) хуудастай.
         { label: 'Pwn', items: [
+          { label: 'Тойм', slug: 'pwn' },
           { label: 'Userland', items: [
+            { label: 'Тойм', slug: 'pwn/userland' },
             { label: 'Stack', items: [
               { label: 'ret2text', slug: 'pwn/userland/ret2text' },
               { label: 'ret2shellcode', slug: 'pwn/userland/ret2shellcode' },
