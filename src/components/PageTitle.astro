@@ -1,0 +1,94 @@
+---
+// starlight-theme-black-ийн PageTitle-ыг орлоно (docs.qbee.io-ийн загвараар): гарчгийн дээр
+// sidebar-ын бүлгүүдээс гаргасан breadcrumb (PWN › USERLAND › STACK), доор нь тайлбар.
+// Theme-ийн гарчгийн хажуудах ←/→ товчийг хассан (хуудасны доорх Pagination хангалттай).
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { title, description } = entry.data;
+
+type Entries = StarlightRouteData['sidebar'];
+function trail(entries: Entries, path: string[] = []): string[] | undefined {
+  for (const e of entries) {
+    if (e.type === 'link') {
+      if (e.isCurrent) return path;
+    } else {
+      const found = trail(e.entries, [...path, e.label]);
+      if (found) return found;
+    }
+  }
+}
+const crumbs = trail(sidebar) ?? [];
+---
+
+<div class="page-title">
+  {
+    crumbs.length > 0 && (
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((label) => (
+            <li>{label}</li>
+          ))}
+        </ol>
+      </nav>
+    )
+  }
+  <h1 id="_top">{title}</h1>
+  {description && <p class="page-description">{description}</p>}
+</div>
+
+<style>
+  /* qbee шиг гарчиг/тайлбарын доор бүтэн зааглах шугам */
+  .page-title {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+  }
+
+  .breadcrumb li {
+    color: var(--breadcrumb);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .breadcrumb li + li::before {
+    content: '›';
+    margin-inline: 0.4rem;
+    opacity: 0.7;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--foreground);
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    scroll-margin: 5rem;
+  }
+
+  .page-description {
+    margin: 0.75rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 1.05rem;
+    line-height: 1.7rem;
+    text-wrap: pretty;
+  }
+</style>
+
+<script>
+  import '../scripts/toc-visible';
+</script>

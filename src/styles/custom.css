@@ -1,70 +1,61 @@
-/* Sidebar (starlight-theme-black, `sidebar.useDropdowns`):
-   Ангилал (Pwn, Web, Crypto) > сэдэв (Userland, Kernel) > дэд сэдэв (Stack, Heap).
-   Нэг сүлжээнд тулгуурлана: гарчиг ба холбоос бүр 0.5rem хэвтээ padding-тэй, 1.875rem өндөр;
-   үүрлэсэн агуулга эцэг гарчгийнхаа текстийн эхлэл дээр шугамтай, 0.5rem догол мөртэй.
+/* Sidebar (starlight-theme-black, `sidebar.useDropdowns`), docs.qbee.io-ийн загвараар:
+   Ангилал (Pwn, Web, Crypto) тод цагаан, сэдэв/дэд сэдэв (Userland, Stack) энгийн саарал,
+   үүрлэсэн агуулга шугамгүй, зөвхөн 0.625rem догол мөртэй. Мөр бүр 2rem өндөр.
    Theme-ийн scoped style-ыг давахын тулд :not(#_) ашиглав. */
 .container-sidebar-entry:not(#_) {
   padding: 0;
 }
 .top-level:not(#_) {
-  padding: 0.75rem 0.5rem 1.5rem;
+  padding: 0.75rem 0.75rem 1.5rem 0;
 }
 .top-level > li + li {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 .entry-title:not(#_),
 .entry-link:not(#_) {
   box-sizing: border-box;
   width: 100%;
-  height: 1.875rem;
-  padding: 0 0.5rem;
+  height: 2rem;
+  padding: 0 0.625rem;
   border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
 }
-summary.entry-title:hover {
+.entry-title:not(#_):hover,
+.entry-link:not(#_):hover {
   color: var(--foreground);
+  background-color: transparent;
 }
 .entry-link > .entry-link-inner:not(#_) {
   width: 100%;
 }
 .accordion-content:not(#_) {
-  gap: 1px;
-  margin: 1px 0 0.25rem 0.5rem;
-  padding-inline-start: 0.5rem;
-  border-inline-start: 1px solid var(--border);
+  gap: 0;
+  margin: 0 0 0 0.625rem;
 }
-.accordion-content > ul > li + li > .container-sidebar-entry:not(#_) {
-  margin-top: 0.25rem;
-}
-.accordion-content .caret:not(#_) {
+.accordion-content .caret:not(#_),
+.entry-title .caret:not(#_) {
   width: 0.875rem;
   height: 0.875rem;
+  opacity: 0.8;
 }
 
 /* 1-р түвшин: ангилал */
 .top-level > li > .container-sidebar-entry > .entry-title:not(#_) {
   color: var(--foreground);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-/* 2-р түвшин: сэдэв. 3-р түвшин нь theme-ийн саарал өнгөтэй үлдэнэ. */
-.top-level > li > .container-sidebar-entry > .accordion-content > ul > li > .container-sidebar-entry > .entry-title:not(#_) {
-  color: var(--foreground);
   font-weight: 600;
+  font-size: 0.925rem;
+}
+/* Ангиллын шууд агуулга догол мөргүй (qbee-д Guides-ийн доорх How It Works шиг) */
+.top-level > li > .container-sidebar-entry > .accordion-content:not(#_) {
+  margin-inline-start: 0;
 }
 
-/* Aside (:::note, :::tip, :::caution, :::danger): theme нь бүхэлд нь өнгөөр будаж байсан.
-   Саарал хайрцаг, цагаан текст болгож, өнгийг зөвхөн icon дээр үлдээнэ. */
-.sl-markdown-content .starlight-aside.starlight-aside {
-  --aside-background: var(--code-background);
-  --aside-border: var(--border);
-  --aside-title: var(--foreground);
-  --aside-content: var(--foreground);
+/* Sidebar-ын баруун хүрээ: theme-ийн уусдаг шугамын оронд бүтэн шугам */
+.sidebar-pane:not(#_)::after {
+  background: var(--border);
 }
-.sl-markdown-content .starlight-aside--note .starlight-aside__icon { color: var(--sl-color-blue); }
-.sl-markdown-content .starlight-aside--tip .starlight-aside__icon { color: var(--sl-color-purple); }
-.sl-markdown-content .starlight-aside--caution .starlight-aside__icon { color: var(--sl-color-orange); }
-.sl-markdown-content .starlight-aside--danger .starlight-aside__icon { color: var(--sl-color-red); }
 
 /* Inline code: theme-ийн 8px padding нь `buf`-ийн гэх мэт залгавартай Монгол үгийг
    салгаж, товч шиг харагдуулж байсан. Нягт болгоно. */
@@ -85,13 +76,10 @@ summary.entry-title:hover {
   font-size: 1.5rem;
   line-height: 2rem;
 }
-/* Зааглах шугамыг h2 биш, wrapper дээр тавина: wrapper нь гарчгийн текстийн өргөнтэй
-   (fit-content) тул шугам богино гардаг байсан. */
+/* Wrapper нь гарчгийн текстийн өргөнтэй (fit-content) тул 100% болгоно. */
 .sl-markdown-content .sl-heading-wrapper.level-h2:not(#_) {
   width: 100%;
   margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
 }
 .sl-markdown-content h3:not(#_) {
   font-size: 1.2rem;
@@ -162,4 +150,212 @@ header.header:not(#_) {
 }
 .entry-link[aria-current='page']:not(#_):hover {
   background-color: hsl(var(--page-tint) / 0.22);
+}
+
+/* ===== docs.qbee.io загвар (ReadMe-ийн кодыг ашиглаагүй, өөрсдөө дахин бичсэн) ===== */
+:root {
+  --breadcrumb: hsl(220 45% 30%);
+  --link-underline: #f26a23;
+  --content-link: #4051b5;
+}
+:root[data-theme='dark'] {
+  --breadcrumb: #4472d0;
+  --content-link: var(--foreground);
+}
+
+/* Агуулгын холбоос: dark дээр цагаан текст, улбар шар доогуур зураас */
+.sl-markdown-content a:not([class]):not(#_) {
+  color: var(--content-link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: text-decoration-thickness 0.1s;
+}
+.sl-markdown-content a:not([class]):not(#_):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Зураг: нимгэн хүрээ, бөөрөнхий булан */
+.sl-markdown-content img:not(#_) {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+/* Aside: qbee-ийн callout шиг өнгөөр бүдэг будсан дэвсгэр, зүүн талын өнгөт зураас */
+.sl-markdown-content .starlight-aside.starlight-aside:not(#_) {
+  --aside-content: var(--foreground);
+  border: 0;
+  border-inline-start: 3px solid var(--aside-accent);
+  border-radius: 0 0.25rem 0.25rem 0;
+  background-color: color-mix(in oklab, var(--aside-accent) 12%, transparent);
+  padding: 1rem 1.25rem;
+}
+.sl-markdown-content .starlight-aside--note:not(#_) { --aside-accent: var(--sl-color-blue); }
+.sl-markdown-content .starlight-aside--tip:not(#_) { --aside-accent: var(--sl-color-purple); }
+.sl-markdown-content .starlight-aside--caution:not(#_) { --aside-accent: var(--sl-color-orange); }
+.sl-markdown-content .starlight-aside--danger:not(#_) { --aside-accent: var(--sl-color-red); }
+.sl-markdown-content .starlight-aside .starlight-aside__title:not(#_) {
+  color: var(--aside-accent);
+}
+.sl-markdown-content .starlight-aside .starlight-aside__icon:not(#_) {
+  color: var(--aside-accent);
+}
+
+/* Баруун талын «Энэ хуудсанд» (qbee-ийн загвараар): гарчиггүй, зүүн талдаа нимгэн зам.
+   Дэд гарчгуудын зам 0.5rem баруун тийш шилжиж, шилжилт нь налуу шугамаар холбогдоно.
+   Зам болон налууг link бүрийн ::after/::before-оор зурна (--depth-ийг Starlight өгдөг).
+   Идэвхтэй гарчиг цагаан текст, замын хэсэг нь цэнхэр. */
+:root {
+  --toc-active: hsl(220 60% 45%);
+  --toc-track: var(--border);
+  --toc-indent: 0.5rem;
+  --toc-slope: 0.5rem;
+}
+:root[data-theme='dark'] {
+  --toc-active: #4472d0;
+  --toc-track: hsl(0 0% 100% / 0.1);
+}
+starlight-toc nav > h2:not(#_) {
+  display: none;
+}
+starlight-toc nav ul:not(#_) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 0;
+}
+starlight-toc li:not(#_) {
+  position: relative;
+  margin: 0;
+}
+starlight-toc a:not(#_) {
+  position: relative;
+  margin: 0 0 0 calc(var(--toc-indent) * var(--depth));
+  padding: 0.375rem 0 0.375rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+  transition: color 0.15s;
+}
+starlight-toc a:not(#_):hover,
+starlight-toc a[aria-current='true']:not(#_) {
+  color: var(--foreground);
+}
+/* Зам: link бүрийн ::after (босоо), дэд жагсаалтын эхний link-ийн ::before (орох налуу),
+   сүүлийн li-ийн ::after (гарах налуу). Цэнхэр хэсгийг src/scripts/toc-visible.ts тавьдаг
+   --hl-top/--hl-bottom (ul-ийн координат, px) заана; зам бүр өөрийн --o (ul дахь дээд ирмэг)-оор
+   тэр мужийг босоо gradient болгон будна. @property-оор бүртгэсэн тул хоёр утга transition-ээр
+   зөөлөн шилжиж, цэнхэр зурвас налуу шугамыг дагаж гулсана. */
+@property --hl-top {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --hl-bottom {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+starlight-toc nav > ul:not(#_) {
+  transition:
+    --hl-top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    --hl-bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+starlight-toc a:not(#_)::after,
+starlight-toc li ul > li:first-child > a:not(#_)::before,
+starlight-toc li ul > li:last-child:not(#_)::after {
+  background: linear-gradient(
+    to bottom,
+    var(--toc-track) calc(var(--hl-top) - var(--o)),
+    var(--toc-active) calc(var(--hl-top) - var(--o)),
+    var(--toc-active) calc(var(--hl-bottom) - var(--o)),
+    var(--toc-track) calc(var(--hl-bottom) - var(--o))
+  );
+}
+starlight-toc a:not(#_)::after {
+  --o: var(--y, 0px);
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+}
+/* JS ажиллаагүй үед: зөвхөн одоогийн гарчиг */
+starlight-toc:not([data-smooth]) a[aria-current='true']:not(#_)::after {
+  background: var(--toc-active);
+}
+starlight-toc a[data-visible]:not(#_) {
+  color: var(--foreground);
+}
+/* Дэд жагсаалт эхлэх: эхний мөрийн зам налуугаар баруун тийш орж ирнэ */
+starlight-toc li ul > li:first-child > a:not(#_)::after {
+  --o: calc(var(--y, 0px) + var(--toc-slope));
+  top: var(--toc-slope);
+}
+starlight-toc li ul > li:first-child > a:not(#_)::before {
+  --o: var(--y, 0px);
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--toc-indent) * -1);
+  width: calc(var(--toc-indent) + 2px);
+  height: var(--toc-slope);
+  mask-image: linear-gradient(to top right, transparent calc(50% - 1.2px), #000 calc(50% - 1.2px), #000 calc(50% + 1.2px), transparent calc(50% + 1.2px));
+}
+/* Дэд жагсаалт дуусах: сүүлийн мөрийн зам налуугаар буцаж зүүн тийш гарна */
+starlight-toc li ul > li:last-child > a:not(#_)::after {
+  bottom: var(--toc-slope);
+}
+starlight-toc li ul > li:last-child:not(#_)::after {
+  --o: calc(var(--yb, 0px) - var(--toc-slope));
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--toc-indent) * (var(--depth) - 1));
+  width: calc(var(--toc-indent) + 2px);
+  height: var(--toc-slope);
+  mask-image: linear-gradient(to bottom right, transparent calc(50% - 1.2px), #000 calc(50% - 1.2px), #000 calc(50% + 1.2px), transparent calc(50% + 1.2px));
+}
+/* Сүүлийн мөр өөрөө дэд жагсаалттай бол зам нь тэндээс үргэлжилнэ */
+starlight-toc li ul > li:last-child:has(> ul):not(#_)::after {
+  display: none;
+}
+
+/* qbee-ийн TOC-д «хуудасны эхлэл» мөр байхгүй */
+starlight-toc li:has(> a[href='#_top']):not(#_) {
+  display: none;
+}
+
+/* ===== Төвлөрсөн layout (docs.qbee.io шиг) =====
+   Өргөн дэлгэц дээр header, sidebar, агуулга, TOC бүгд 88rem өргөнтэй төвлөрсөн хайрцагт
+   багтана (sidebar зүүн ирмэгт, TOC баруун ирмэгт наалдахгүй). --page-gutter = хайрцгийн
+   хоёр талын хоосон зай. 64rem-ээс доош (mobile/tablet) theme-ийн layout хэвээр. */
+:root {
+  --page-max: 88rem;
+  --page-gutter: max(0px, (100vw - var(--page-max)) / 2);
+  --left-sidebar: 16rem;
+}
+@media (min-width: 64rem) {
+  header.header:not(#_) {
+    padding-inline: calc(var(--page-gutter) + 1rem);
+  }
+  .sidebar-pane:not(#_) {
+    inset-inline-start: var(--page-gutter);
+    width: var(--left-sidebar);
+  }
+  .sidebar-content:not(#_) {
+    width: 100%;
+    padding-inline: 1rem 0.75rem;
+  }
+  .main-frame:not(#_) {
+    padding-inline-start: calc(var(--page-gutter) + var(--left-sidebar));
+    padding-inline-end: var(--page-gutter);
+  }
+  .right-sidebar-container:not(#_),
+  .right-sidebar:not(#_) {
+    width: 16rem;
+  }
 }

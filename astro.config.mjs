@@ -44,6 +44,12 @@ export default defineConfig({
     starlight({
       title: 'CTF Wiki',
       favicon: '/favicon.ico',
+      // Theme-ийн PageTitle, Pagination-ыг docs.qbee.io загварын өөрийн хувилбараар солино.
+      components: {
+        PageTitle: './src/components/PageTitle.astro',
+        Pagination: './src/components/Pagination.astro',
+      },
+      lastUpdated: true,
       plugins: [starlightThemeBlack({ docs: { showMarkdownActions: false }, sidebar: { useDropdowns: true } })],
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {

@@ -1,0 +1,88 @@
+---
+// starlight-theme-black-ийн Pagination-ыг орлоно (docs.qbee.io-ийн загвараар): саарал товчны
+// оронд дээгүүрээ шугамтай энгийн холбоос, hover хийхэд сум 3px хөдөлнө.
+import { Icon } from '@astrojs/starlight/components';
+
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+<div class="pagination-links print:hidden">
+  {
+    prev && (
+      <a class="prev" href={prev.href} rel="prev">
+        <Icon name="left-arrow" />
+        <span>
+          <small>{Astro.locals.t('page.previousLink')}</small>
+          {prev.label}
+        </span>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a class="next" href={next.href} rel="next">
+        <span>
+          <small>{Astro.locals.t('page.nextLink')}</small>
+          {next.label}
+        </span>
+        <Icon name="right-arrow" />
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .pagination-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--foreground);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  a span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  small {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  a :global(svg) {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted-foreground);
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+  }
+
+  .prev:hover :global(svg) {
+    transform: translateX(-3px);
+    color: var(--foreground);
+  }
+
+  .next:hover :global(svg) {
+    transform: translateX(3px);
+    color: var(--foreground);
+  }
+
+  .next {
+    margin-left: auto;
+    text-align: end;
+  }
+</style>
