@@ -1,0 +1,61 @@
+/* starlight-theme-black-ийн sidebar хэт сул зайтай тул нягтруулна.
+   Theme-ийн scoped style-ыг давахын тулд class-ыг давхарлав. */
+.container-sidebar-entry.container-sidebar-entry {
+  padding: 0.25rem 0.5rem;
+}
+.container-sidebar-entry.container-sidebar-entry.first {
+  padding-top: 0.75rem;
+}
+.container-sidebar-entry.container-sidebar-entry + .container-sidebar-entry {
+  margin-top: 0.5rem;
+}
+.entry-title.entry-title {
+  height: 1.75rem;
+}
+.container-group-link.container-group-link {
+  gap: 0;
+}
+.entry-link.entry-link {
+  height: 1.75rem;
+  padding-block: 0.25rem;
+}
+
+/* Aside (:::note, :::tip, :::caution, :::danger): theme нь бүхэлд нь өнгөөр будаж байсан.
+   Саарал хайрцаг, цагаан текст болгож, өнгийг зөвхөн icon дээр үлдээнэ. */
+.sl-markdown-content .starlight-aside.starlight-aside {
+  --aside-background: var(--code-background);
+  --aside-border: var(--border);
+  --aside-title: var(--foreground);
+  --aside-content: var(--foreground);
+}
+.sl-markdown-content .starlight-aside--note .starlight-aside__icon { color: var(--sl-color-blue); }
+.sl-markdown-content .starlight-aside--tip .starlight-aside__icon { color: var(--sl-color-purple); }
+.sl-markdown-content .starlight-aside--caution .starlight-aside__icon { color: var(--sl-color-orange); }
+.sl-markdown-content .starlight-aside--danger .starlight-aside__icon { color: var(--sl-color-red); }
+
+/* Inline code: theme-ийн 8px padding нь `buf`-ийн гэх мэт залгавартай Монгол үгийг
+   салгаж, товч шиг харагдуулж байсан. Нягт болгоно. */
+.sl-markdown-content :not(pre) > code:not(#_) {
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Гарчиг: theme-ийнх 500 жинтэй, h2 нь 20px тул тод (bold) бичвэрээс сул харагдаж байсан.
+   Илүү тод, том болгож, дээрх 72px зайг багасгана. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(#_) {
+  font-weight: 650;
+}
+.sl-markdown-content h2:not(#_) {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.sl-markdown-content h3:not(#_) {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}

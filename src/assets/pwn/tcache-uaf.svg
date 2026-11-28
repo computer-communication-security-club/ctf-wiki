@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 512" width="660" height="512" role="img">
 <title>tcache poisoning via use-after-free: free, free, malloc</title>
 <style>
-svg{--bg:#f6f7f9;--border:#d5d9e0;--text:#403f53;--muted:#666b78;--box:#8a8f9a;--red:#c41a1a;--cyan:#00707a;}
-@media (prefers-color-scheme:dark){svg{--bg:#23262f;--border:#3b404c;--text:#d6deeb;--muted:#8f97a8;--box:#7f8796;--red:#ff7373;--cyan:#22d3ee;}}
+svg{--bg:#f5f5f5;--border:#e5e5e5;--text:#403f53;--muted:#666b78;--box:#8a8f9a;--red:#c41a1a;--cyan:#00707a;}
+@media (prefers-color-scheme:dark){svg{--bg:#171717;--border:#262626;--text:#e5e5e5;--muted:#a3a3a3;--box:#737373;--red:#ff7373;--cyan:#22d3ee;}}
 .card{fill:var(--bg);stroke:var(--border);}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;}
 .sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;}

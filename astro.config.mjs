@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import starlightThemeBlack from 'starlight-theme-black';
 
 // ```ansi блокуудын өнгө: theme-ийн анхны terminal өнгөнүүдийн зарим нь (light дээр шар/цэнхэр,
 // dark дээр саарал) дэвсгэртэйгээ хэт ойр тул уншигдахгүй байсан. Бүгд ≥4.5:1 contrast-тай.
@@ -28,6 +29,8 @@ export default defineConfig({
     starlight({
       title: 'CTF Wiki',
       favicon: '/favicon.ico',
+      plugins: [starlightThemeBlack({ docs: { showMarkdownActions: false } })],
+      customCss: ['./src/styles/custom.css'],
       expressiveCode: {
         // terminal блокуудын дээрх 3 цэгтэй title bar-ыг арилгана
         defaultProps: {
@@ -45,37 +48,26 @@ export default defineConfig({
       locales: { root: { label: 'Монгол', lang: 'mn' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/computer-communication-security-club/ctf-wiki' }],
       sidebar: [
-        { label: 'CTF', items: [
-          { label: 'Pwn', items: [
-            // pwn/basics/*, pwn/tools/* хуудсууд sidebar-т байхгүй ч URL-аар нээгдэнэ
-            { label: 'Userland', items: [
-              { label: 'Stack Overflow', items: [
-                { label: 'ret2text', slug: 'pwn/userland/ret2text' },
-                { label: 'ret2shellcode', slug: 'pwn/userland/ret2shellcode' },
-              ]},
-              { label: 'Format string', items: [
-                { label: 'Format string', slug: 'pwn/userland/format-string' },
-              ]},
-              { label: 'Heap', items: [
-                { label: 'tcache poisoning', slug: 'pwn/userland/tcache-poison' },
-              ]},
-              ...(hideExperimental ? [] : [
-                { label: 'FSOP', items: [
-                  { label: 'FSOP', slug: 'pwn/userland/fsop' },
-                  { label: 'House of Apple 2', slug: 'pwn/userland/house-of-apple-2' },
-                ]},
-              ]),
-            ]},
-            ...(hideExperimental ? [] : [
-              { label: 'Kernel', items: [
-                { label: 'ret2usr', slug: 'pwn/kernel/ret2usr' },
-              ]},
-              { label: 'Hypervisor', items: [
-                { label: 'VM escape', slug: 'pwn/hypervisor/vm-escape' },
-              ]},
-            ]),
-          ]},
+        // Theme нь гүн үүрлэсэн бүлгийг муу харуулдаг тул нэг түвшний бүлгүүдтэй.
+        // pwn/basics/*, pwn/tools/* хуудсууд sidebar-т байхгүй ч URL-аар нээгдэнэ
+        { label: 'Pwn · Userland', items: [
+          { label: 'ret2text', slug: 'pwn/userland/ret2text' },
+          { label: 'ret2shellcode', slug: 'pwn/userland/ret2shellcode' },
+          { label: 'Format string', slug: 'pwn/userland/format-string' },
+          { label: 'tcache poisoning', slug: 'pwn/userland/tcache-poison' },
         ]},
+        ...(hideExperimental ? [] : [
+          { label: 'FSOP', items: [
+            { label: 'FSOP', slug: 'pwn/userland/fsop' },
+            { label: 'House of Apple 2', slug: 'pwn/userland/house-of-apple-2' },
+          ]},
+          { label: 'Kernel', items: [
+            { label: 'ret2usr', slug: 'pwn/kernel/ret2usr' },
+          ]},
+          { label: 'Hypervisor', items: [
+            { label: 'VM escape', slug: 'pwn/hypervisor/vm-escape' },
+          ]},
+        ]),
       ],
     }),
   ],

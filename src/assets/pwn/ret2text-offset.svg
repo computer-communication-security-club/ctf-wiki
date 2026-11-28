@@ -2,12 +2,12 @@
 <title>ret2text: buf-аас return address хүртэлх offset</title>
 <style>
 svg {
-  --bg: #f6f7f9; --border: #d5d9e0; --text: #403f53; --muted: #666b78; --box: #8a8f9a;
+  --bg: #f5f5f5; --border: #e5e5e5; --text: #403f53; --muted: #666b78; --box: #8a8f9a;
   --red: #c41a1a; --yellow: #8a5a00; --green: #16794a; --magenta: #a3237a; --cyan: #00707a;
 }
 @media (prefers-color-scheme: dark) {
   svg {
-    --bg: #23262f; --border: #3b404c; --text: #d6deeb; --muted: #8f97a8; --box: #7f8796;
+    --bg: #171717; --border: #262626; --text: #e5e5e5; --muted: #a3a3a3; --box: #737373;
     --red: #ff7373; --yellow: #facc15; --green: #4ade80; --magenta: #d68cf0; --cyan: #22d3ee;
   }
 }
