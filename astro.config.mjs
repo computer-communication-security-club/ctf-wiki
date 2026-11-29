@@ -74,6 +74,11 @@ export default defineConfig({
       sidebar: [
         // Ангилал (Pwn, Web, Crypto) > сэдэв (Userland) > дэд сэдэв (Stack, Heap). Илүү гүн бүү үүрлэ.
         // pwn/basics/*, pwn/tools/* sidebar-т байхгүй; бусад хуудаснаас холбоосоор хүрнэ.
+        // Эхлэл: нүүр хуудас болон ангилалд хамаарахгүй хуудсууд (docs.qbee.io-ийн "Getting Started" шиг).
+        { label: 'Эхлэл', items: [
+          { label: 'Нүүр', slug: 'index' },
+          { label: 'Нэр томъёо', slug: 'glossary' },
+        ]},
         { label: 'Pwn', items: [
           { label: 'Userland', items: [
             { label: 'Stack', items: [

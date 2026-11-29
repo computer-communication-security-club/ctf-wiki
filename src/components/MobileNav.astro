@@ -1,13 +1,11 @@
 ---
 // starlight-theme-black-ийн MobileNav-ыг орлоно (astro.config.mjs дахь `mobileNavOverride`).
 // docs.qbee.io-ийн mobile шиг: ☰ товч дэлгэцийн оройгоос доош бүтэн өндөртэй зүүн самбар нээж,
-// зөвхөн ангиллуудыг (Pwn, Web, Crypto, ...) icon-той харуулна. Одоогийн ангиллын хуудсуудыг
+// зөвхөн ангиллуудыг (Эхлэл, Pwn, Web, ...) icon-той харуулна. Одоогийн ангиллын хуудсуудыг
 // header-ийн хоёр дахь мөр дэх хуудас сонгогч (src/components/Header.astro) харуулна.
 import { categoryIcon } from '../categoryIcons.js';
 
-const tabs = Astro.locals.categoryTabs ?? [];
-const onHome = Astro.url.pathname === '/';
-const items = [{ label: 'Нүүр', href: '/', isCurrent: onHome }, ...tabs];
+const items = Astro.locals.categoryTabs ?? [];
 ---
 
 <div class="mobile-nav">

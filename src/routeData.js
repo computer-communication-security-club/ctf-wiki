@@ -1,8 +1,8 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 
-// docs.qbee.io шиг: дээд ангиллууд (Pwn, Web, Crypto, ...) header-ийн tab болж, зүүн sidebar
-// зөвхөн одоогийн ангиллын модыг харуулна. Ангиллыг URL-ийн эхний хэсгээр (/pwn/...) тодорхойлно,
-// тиймээс sidebar-т байхгүй pwn/basics/*, pwn/tools/* хуудсууд ч Pwn-ийн sidebar-тай харагдана.
+// docs.qbee.io шиг: sidebar-ийн дээд бүлгүүд (Эхлэл, Pwn, Web, ...) header-ийн tab болж, зүүн
+// sidebar зөвхөн одоогийн бүлгийн модыг харуулна. Хуудас аль бүлэгт байгааг sidebar-аас олно;
+// sidebar-т байхгүй хуудсыг (pwn/basics/*, pwn/tools/*) URL-ийн эхний хэсгээр (/pwn/...) олно.
 
 /** Бүлгийн доторх эхний link (tab дарахад очих хуудас). */
 function firstLink(entry) {
@@ -13,6 +13,16 @@ function firstLink(entry) {
   }
   return undefined;
 }
+
+/** Бүлгийн бүх link-ийн href. */
+function hrefs(entry, out = new Set()) {
+  if (entry.type === 'link') out.add(entry.href);
+  else entry.entries.forEach((child) => hrefs(child, out));
+  return out;
+}
+
+const hasCurrent = (entry) =>
+  entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
 
 const segment = (href) => href.split('/').filter(Boolean)[0] ?? '';
 
@@ -28,20 +38,23 @@ export const onRequest = defineRouteMiddleware((context) => {
     })
     .filter(Boolean);
 
-  context.locals.categoryTabs = tabs.map(({ label, href, prefix }) => ({
+  const active =
+    tabs.find((tab) => hasCurrent(tab.group)) ?? tabs.find((tab) => tab.prefix && tab.prefix === current);
+
+  context.locals.categoryTabs = tabs.map(({ label, href }) => ({
     label,
     href,
-    isCurrent: prefix === current,
+    isCurrent: active?.href === href,
   }));
 
-  const active = tabs.find((tab) => tab.prefix === current);
-  if (!active) return; // нүүр хуудас гэх мэт: бүх модыг хэвээр харуулна
+  if (!active) return; // ямар ч бүлэгт хамаарахгүй хуудас: бүх модыг хэвээр харуулна
 
   route.sidebar = active.group.entries;
 
   // Өмнөх/дараагийн хуудас өөр ангилал руу үсрэхгүй.
+  const inGroup = hrefs(active.group);
   for (const key of ['prev', 'next']) {
     const link = route.pagination[key];
-    if (link && segment(link.href) !== current) route.pagination[key] = undefined;
+    if (link && !inGroup.has(link.href)) route.pagination[key] = undefined;
   }
 });
