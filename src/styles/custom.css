@@ -109,13 +109,14 @@ body:not(#_) {
   );
   background-repeat: no-repeat;
 }
-/* Header "frost": хуудасны оройд бүрэн тунгалаг (туяа харагдана), эхний 200px гүйлгэхэд
-   аажмаар 75% бүдэг, blur-тэй болно. CSS scroll-driven animation; дэмждэггүй хөтөч (Firefox)
+/* Header "frost" (docs.qbee.io шиг): хуудасны оройд бүрэн тунгалаг (туяа харагдана), эхний 200px
+   гүйлгэхэд аажмаар blur-тэй болно. Дэвсгэр нь ихэнхдээ тунгалаг (40%) тул доор гүйлгэсэн
+   агуулга бүдгэрч харагдана. CSS scroll-driven animation; дэмждэггүй хөтөч (Firefox)
    дээр шууд frost төлөвтэй харагдана. */
 header.header:not(#_) {
-  background-color: color-mix(in oklab, var(--background) 75%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: color-mix(in oklab, var(--background) 40%, transparent);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
 }
 @supports (animation-timeline: scroll()) {
   header.header:not(#_) {
@@ -135,9 +136,9 @@ header.header:not(#_) {
     -webkit-backdrop-filter: blur(0);
   }
   to {
-    background-color: color-mix(in oklab, var(--background) 75%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: color-mix(in oklab, var(--background) 40%, transparent);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
   }
 }
 @media (min-width: 50em) {
