@@ -131,96 +131,95 @@ export default defineConfig({
             ]},
           ]),
         ]},
-        // Web, Crypto, Reverse, Forensics, Attack-Defense: одоогоор хоосон stub-ууд, production-д харагдахгүй.
-        ...(hideExperimental ? [] : [
-          { label: 'Web', items: [
-            { label: 'Server-side', items: [
-                { label: "SQL injection", slug: 'web/server-side/sqli' },
-                { label: "Command injection", slug: 'web/server-side/command-injection' },
-                { label: "Path traversal ба LFI", slug: 'web/server-side/path-traversal' },
-                { label: "SSTI", slug: 'web/server-side/ssti' },
-                { label: "SSRF", slug: 'web/server-side/ssrf' },
-                { label: "XXE", slug: 'web/server-side/xxe' },
-                { label: "Insecure deserialization", slug: 'web/server-side/deserialization' },
-                { label: "File upload", slug: 'web/server-side/file-upload' },
-            ]},
-            { label: 'Client-side', items: [
-                { label: "XSS", slug: 'web/client-side/xss' },
-                { label: "CSRF", slug: 'web/client-side/csrf' },
-            ]},
-            { label: 'Auth', items: [
-                { label: "JWT", slug: 'web/auth/jwt' },
-                { label: "IDOR ба access control", slug: 'web/auth/idor' },
-            ]},
+        // Web, Crypto, Reverse, Forensics, Attack-Defense: production-д харагдана. Хуудсууд одоогоор
+        // хоосон stub (pagefind: false) тул агуулга нэмэгдэх хүртэл хайлтад орохгүй.
+        { label: 'Web', items: [
+          { label: 'Server-side', items: [
+              { label: "SQL injection", slug: 'web/server-side/sqli' },
+              { label: "Command injection", slug: 'web/server-side/command-injection' },
+              { label: "Path traversal ба LFI", slug: 'web/server-side/path-traversal' },
+              { label: "SSTI", slug: 'web/server-side/ssti' },
+              { label: "SSRF", slug: 'web/server-side/ssrf' },
+              { label: "XXE", slug: 'web/server-side/xxe' },
+              { label: "Insecure deserialization", slug: 'web/server-side/deserialization' },
+              { label: "File upload", slug: 'web/server-side/file-upload' },
           ]},
-          { label: 'Crypto', items: [
-            { label: 'Classical', items: [
-                { label: "Сонгодог шифр", slug: 'crypto/classical/classical-ciphers' },
-                { label: "XOR", slug: 'crypto/classical/xor' },
-            ]},
-            { label: 'RSA', items: [
-                { label: "RSA-ийн үндэс", slug: 'crypto/rsa/rsa-basics' },
-                { label: "Жижиг e", slug: 'crypto/rsa/rsa-small-e' },
-                { label: "Common modulus", slug: 'crypto/rsa/rsa-common-modulus' },
-                { label: "Wiener attack", slug: 'crypto/rsa/rsa-wiener' },
-                { label: "n-ийг задлах", slug: 'crypto/rsa/rsa-factoring' },
-            ]},
-            { label: 'Symmetric', items: [
-                { label: "ECB oracle", slug: 'crypto/symmetric/ecb-oracle' },
-                { label: "CBC bit flipping", slug: 'crypto/symmetric/cbc-bit-flipping' },
-                { label: "Padding oracle", slug: 'crypto/symmetric/padding-oracle' },
-            ]},
-            { label: 'Hash', items: [
-                { label: "Hash length extension", slug: 'crypto/hash/length-extension' },
-            ]},
+          { label: 'Client-side', items: [
+              { label: "XSS", slug: 'web/client-side/xss' },
+              { label: "CSRF", slug: 'web/client-side/csrf' },
           ]},
-          { label: 'Reverse', items: [
-            { label: 'Basics', items: [
-                { label: "Static analysis", slug: 'reverse/basics/static-analysis' },
-                { label: "Dynamic analysis", slug: 'reverse/basics/dynamic-analysis' },
-            ]},
-            { label: 'Techniques', items: [
-                { label: "Anti-debugging", slug: 'reverse/techniques/anti-debug' },
-                { label: "Obfuscation", slug: 'reverse/techniques/obfuscation' },
-                { label: "VM crackme", slug: 'reverse/techniques/vm-crackme' },
-            ]},
-            { label: 'Platforms', items: [
-                { label: "Python bytecode", slug: 'reverse/platforms/python-bytecode' },
-                { label: "Java ба .NET", slug: 'reverse/platforms/jvm-dotnet' },
-                { label: "Android APK", slug: 'reverse/platforms/android-apk' },
-            ]},
+          { label: 'Auth', items: [
+              { label: "JWT", slug: 'web/auth/jwt' },
+              { label: "IDOR ба access control", slug: 'web/auth/idor' },
           ]},
-          { label: 'Forensics', items: [
-            { label: 'File', items: [
-                { label: "File carving", slug: 'forensics/file/file-carving' },
-                { label: "Steganography", slug: 'forensics/file/steganography' },
-            ]},
-            { label: 'Network', items: [
-                { label: "PCAP analysis", slug: 'forensics/network/pcap-analysis' },
-            ]},
-            { label: 'Memory', items: [
-                { label: "Memory forensics", slug: 'forensics/memory/memory-forensics' },
-            ]},
-            { label: 'Disk', items: [
-                { label: "Disk image", slug: 'forensics/disk/disk-image' },
-            ]},
+        ]},
+        { label: 'Crypto', items: [
+          { label: 'Classical', items: [
+              { label: "Сонгодог шифр", slug: 'crypto/classical/classical-ciphers' },
+              { label: "XOR", slug: 'crypto/classical/xor' },
           ]},
-          { label: 'Attack-Defense', items: [
-            { label: 'Basics', items: [
-                { label: "Attack-Defense гэж юу вэ", slug: 'attack-defense/basics/overview' },
-                { label: "Бэлтгэл", slug: 'attack-defense/basics/preparation' },
-            ]},
-            { label: 'Defense', items: [
-                { label: "Service patching", slug: 'attack-defense/defense/service-patching' },
-                { label: "Traffic monitoring", slug: 'attack-defense/defense/traffic-monitoring' },
-                { label: "Backup ба restore", slug: 'attack-defense/defense/backup-restore' },
-            ]},
-            { label: 'Attack', items: [
-                { label: "Exploit automation", slug: 'attack-defense/attack/exploit-automation' },
-                { label: "Flag submission", slug: 'attack-defense/attack/flag-submission' },
-            ]},
+          { label: 'RSA', items: [
+              { label: "RSA-ийн үндэс", slug: 'crypto/rsa/rsa-basics' },
+              { label: "Жижиг e", slug: 'crypto/rsa/rsa-small-e' },
+              { label: "Common modulus", slug: 'crypto/rsa/rsa-common-modulus' },
+              { label: "Wiener attack", slug: 'crypto/rsa/rsa-wiener' },
+              { label: "n-ийг задлах", slug: 'crypto/rsa/rsa-factoring' },
           ]},
-        ]),
+          { label: 'Symmetric', items: [
+              { label: "ECB oracle", slug: 'crypto/symmetric/ecb-oracle' },
+              { label: "CBC bit flipping", slug: 'crypto/symmetric/cbc-bit-flipping' },
+              { label: "Padding oracle", slug: 'crypto/symmetric/padding-oracle' },
+          ]},
+          { label: 'Hash', items: [
+              { label: "Hash length extension", slug: 'crypto/hash/length-extension' },
+          ]},
+        ]},
+        { label: 'Reverse', items: [
+          { label: 'Basics', items: [
+              { label: "Static analysis", slug: 'reverse/basics/static-analysis' },
+              { label: "Dynamic analysis", slug: 'reverse/basics/dynamic-analysis' },
+          ]},
+          { label: 'Techniques', items: [
+              { label: "Anti-debugging", slug: 'reverse/techniques/anti-debug' },
+              { label: "Obfuscation", slug: 'reverse/techniques/obfuscation' },
+              { label: "VM crackme", slug: 'reverse/techniques/vm-crackme' },
+          ]},
+          { label: 'Platforms', items: [
+              { label: "Python bytecode", slug: 'reverse/platforms/python-bytecode' },
+              { label: "Java ба .NET", slug: 'reverse/platforms/jvm-dotnet' },
+              { label: "Android APK", slug: 'reverse/platforms/android-apk' },
+          ]},
+        ]},
+        { label: 'Forensics', items: [
+          { label: 'File', items: [
+              { label: "File carving", slug: 'forensics/file/file-carving' },
+              { label: "Steganography", slug: 'forensics/file/steganography' },
+          ]},
+          { label: 'Network', items: [
+              { label: "PCAP analysis", slug: 'forensics/network/pcap-analysis' },
+          ]},
+          { label: 'Memory', items: [
+              { label: "Memory forensics", slug: 'forensics/memory/memory-forensics' },
+          ]},
+          { label: 'Disk', items: [
+              { label: "Disk image", slug: 'forensics/disk/disk-image' },
+          ]},
+        ]},
+        { label: 'Attack-Defense', items: [
+          { label: 'Basics', items: [
+              { label: "Attack-Defense гэж юу вэ", slug: 'attack-defense/basics/overview' },
+              { label: "Бэлтгэл", slug: 'attack-defense/basics/preparation' },
+          ]},
+          { label: 'Defense', items: [
+              { label: "Service patching", slug: 'attack-defense/defense/service-patching' },
+              { label: "Traffic monitoring", slug: 'attack-defense/defense/traffic-monitoring' },
+              { label: "Backup ба restore", slug: 'attack-defense/defense/backup-restore' },
+          ]},
+          { label: 'Attack', items: [
+              { label: "Exploit automation", slug: 'attack-defense/attack/exploit-automation' },
+              { label: "Flag submission", slug: 'attack-defense/attack/flag-submission' },
+          ]},
+        ]},
       ],
     }),
   ],
