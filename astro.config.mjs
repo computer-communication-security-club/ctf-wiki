@@ -89,6 +89,7 @@ export default defineConfig({
           ...(hideExperimental ? [] : [
             { label: 'Kernel', items: [
               { label: 'ret2usr', slug: 'pwn/kernel/ret2usr' },
+              { label: 'Kernel ROP', slug: 'pwn/kernel/kernel-rop' },
             ]},
             { label: 'Hypervisor', items: [
               { label: 'VM escape', slug: 'pwn/hypervisor/vm-escape' },
