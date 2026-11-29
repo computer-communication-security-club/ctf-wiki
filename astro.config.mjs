@@ -46,10 +46,13 @@ export default defineConfig({
       favicon: '/favicon.ico',
       // Theme-ийн PageTitle, Pagination-ыг docs.qbee.io загварын өөрийн хувилбараар солино.
       components: {
+        Header: './src/components/Header.astro',
         PageTitle: './src/components/PageTitle.astro',
         Pagination: './src/components/Pagination.astro',
       },
       lastUpdated: true,
+      // Ангиллын tab + зөвхөн одоогийн ангиллын sidebar (src/routeData.js).
+      routeMiddleware: './src/routeData.js',
       plugins: [starlightThemeBlack({ docs: { showMarkdownActions: false }, sidebar: { useDropdowns: true } })],
       customCss: ['./src/styles/custom.css'],
       expressiveCode: {

@@ -1,0 +1,63 @@
+---
+// Starlight-ийн анхны header (лого, хайлт, theme) + доор нь docs.qbee.io шиг хоёр дахь мөр:
+//  - desktop: ангиллын tab-ууд (Pwn, Web, Crypto, ...)
+//  - mobile: одоогийн хуудасны нэртэй товч; дарвал одоогийн ангиллын хуудсуудын мод нээгдэнэ.
+// Tab, шүүсэн sidebar хоёулаа src/routeData.js-ээс ирнэ.
+import Default from '@astrojs/starlight/components/Header.astro';
+import MobileNavGroup from './MobileNavGroup.astro';
+import { categoryIcon } from '../categoryIcons.js';
+
+const tabs = Astro.locals.categoryTabs ?? [];
+const active = tabs.find((tab) => tab.isCurrent);
+const { sidebar, entry } = Astro.locals.starlightRoute;
+---
+
+<Default />
+{
+  tabs.length > 0 && (
+    <nav class:list={['category-tabs', 'print:hidden', { 'has-picker': active }]} aria-label="Ангилал">
+      {tabs.map((tab) => (
+        <a href={tab.href} aria-current={tab.isCurrent ? 'page' : undefined}>
+          <Fragment set:html={categoryIcon(tab.label, 16)} />
+          {tab.label}
+        </a>
+      ))}
+    </nav>
+  )
+}
+{
+  active && (
+    <details class="page-picker print:hidden">
+      <summary>
+        <span class="picker-category">{active.label}</span>
+        <span class="picker-title">{entry.data.title}</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 15 5 5 5-5" />
+          <path d="m7 9 5-5 5 5" />
+        </svg>
+      </summary>
+      <div class="picker-panel">
+        <MobileNavGroup entries={sidebar} depth={0} />
+      </div>
+    </details>
+  )
+}
+
+<script>
+  // Хуудас сонгогч: нээхэд одоогийн хуудсыг харагдуулж, гадна дарах эсвэл Esc-ээр хаана.
+  const picker = document.querySelector<HTMLDetailsElement>('.page-picker');
+  if (picker) {
+    picker.addEventListener('toggle', () => {
+      if (picker.open) picker.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+    });
+    document.addEventListener('click', (e) => {
+      if (picker.open && !picker.contains(e.target as Node)) picker.open = false;
+    });
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'Escape' && picker.open) {
+        picker.open = false;
+        picker.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
