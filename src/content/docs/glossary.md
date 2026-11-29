@@ -48,3 +48,6 @@ title: Нэр томъёо
 | MMIO | Memory-Mapped I/O — төхөөрөмжийн register-ийг санах ойн хаягаар унших/бичих |
 | PCI BAR | Base Address Register — PCI төхөөрөмжийн MMIO/PMIO мужийн хаяг |
 | DMA | Direct Memory Access — төхөөрөмж санах ойг CPU-гүйгээр шууд уншиж/бичих |
+| SLA (Service Level Agreement) | Attack-Defense-д service зөв ажиллаж байгаа эсэхийн оноо |
+| checker | Attack-Defense-д service руу flag бичиж, уншиж ажиллагааг нь шалгадаг зохион байгуулагчийн script |
+| patch | Service-ийн алдааг засах өөрчлөлт |
