@@ -40,6 +40,8 @@ title: Нэр томъёо
 | syscall | Userland-аас kernel рүү ханддаг цорын ганц интерфейс |
 | LKM | Loadable Kernel Module (`.ko`) — ачаалж болдог kernel драйвер |
 | ioctl | Төхөөрөмжтэй command/өгөгдөл солилцдог syscall |
+| initramfs | Boot үед санах ойд ачаалагддаг жижиг file system (`rootfs.cpio.gz`) |
+| cred | Процессын эрхийг (uid, gid гэх мэт) хадгалдаг kernel бүтэц (`struct cred`) |
 | hypervisor | Виртуал машинуудыг ажиллуулж, тусгаарладаг давхарга (жишээ QEMU/KVM) |
 | VM exit | Guest-ээс hypervisor руу удирдлага шилжих үйл явдал (жишээ MMIO хандалт) |
 | VM escape | Guest VM-ээс гарч доорх hypervisor (host) процесс руу халдах |

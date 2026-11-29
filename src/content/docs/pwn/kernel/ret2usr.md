@@ -21,7 +21,8 @@ Kernel сэдэв туршилтын шатандаа байгаа: энэ ху�
 
 :::note[Юуны өмнө]
 - Userland pwn: [ret2text](../../userland/ret2text/) (stack overflow, return address), [calling convention](../../basics/calling-convention/)
-- Kernel pwn нь **QEMU виртуал машин** дотор ажиллана (socat сервер биш).
+- [Kernel-ийн үндэс](../../basics/kernel/) (ring 0, `ioctl`, `cred`, `iretq`, kernel-ийн хамгаалалтууд)
+- [Kernel pwn хэрэгсэл](../../tools/kernel/) (QEMU, rootfs, vmlinux, gdb). Kernel pwn нь **QEMU виртуал машин** дотор ажиллана (socat сервер биш).
 :::
 
 ## Санаа
@@ -172,10 +173,11 @@ kernel-ийн төлөвийг харж болно.
 
 ### 3. Offset олох
 
-Модулийн ачаалагдсан хаягийг VM дотроос шалгаад, `vuln_ioctl`-ийг disassemble хийнэ:
+Модулийн ачаалагдсан хаягийг VM дотроос шалгаад, `vuln_ioctl`-ийг disassemble хийнэ. `/sys/module/*/sections/*`-ийг
+зөвхөн root уншдаг тул [debug-д зориулсан root shell](../../tools/kernel/#debug-д-root-shell-авах) хэрэгтэй:
 
 ```console
-/ $ cat /sys/module/vuln/sections/.text      # VM дотор — модулийн ачаалагдсан хаяг
+/ # cat /sys/module/vuln/sections/.text      # VM дотор (root) — модулийн ачаалагдсан хаяг
 0xffffffffa0000000
 ```
 
