@@ -109,14 +109,17 @@ body:not(#_) {
   );
   background-repeat: no-repeat;
 }
+/* Анхаар: -webkit-backdrop-filter-ийг заавал ЭХЭНД, стандарт backdrop-filter-ийг сүүлд бичнэ.
+   Production build-ийн CSS minifier хоёрыг давхардал гэж үзээд нэгийг нь хасдаг; урвуу дараалалд
+   зөвхөн Safari-ийн -webkit- үлдэж Chrome/Firefox дээр blur алга болсон. */
 /* Header "frost" (docs.qbee.io шиг): хуудасны оройд бүрэн тунгалаг (туяа харагдана), эхний 200px
    гүйлгэхэд аажмаар blur-тэй болно. Дэвсгэр нь ихэнхдээ тунгалаг (40%) тул доор гүйлгэсэн
    агуулга бүдгэрч харагдана. CSS scroll-driven animation; дэмждэггүй хөтөч (Firefox)
    дээр шууд frost төлөвтэй харагдана. */
 header.header:not(#_) {
   background-color: color-mix(in oklab, var(--background) 40%, transparent);
-  backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
 }
 @supports (animation-timeline: scroll()) {
   header.header:not(#_) {
@@ -132,13 +135,13 @@ header.header:not(#_) {
 @keyframes header-frost {
   from {
     background-color: transparent;
-    backdrop-filter: blur(0);
     -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
   }
   to {
     background-color: color-mix(in oklab, var(--background) 40%, transparent);
-    backdrop-filter: blur(24px) saturate(140%);
     -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
   }
 }
 @media (min-width: 50em) {
@@ -447,8 +450,8 @@ site-search dialog[open]:not(#_) {
 }
 site-search dialog:not(#_)::backdrop {
   background-color: rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   opacity: 0;
   transition: opacity 0.25s ease-out, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
 }
