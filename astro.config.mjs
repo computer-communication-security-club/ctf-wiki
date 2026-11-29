@@ -76,27 +76,148 @@ export default defineConfig({
             { label: 'Stack', items: [
               { label: 'ret2text', slug: 'pwn/userland/ret2text' },
               { label: 'ret2shellcode', slug: 'pwn/userland/ret2shellcode' },
+              ...(hideExperimental ? [] : [
+                { label: 'ret2libc', slug: 'pwn/userland/ret2libc' },
+                { label: 'ROP (ret2syscall)', slug: 'pwn/userland/ret2syscall' },
+              ]),
               { label: 'Format string', slug: 'pwn/userland/format-string' },
+              ...(hideExperimental ? [] : [
+                { label: 'Canary bypass', slug: 'pwn/userland/canary-bypass' },
+                { label: 'PIE bypass', slug: 'pwn/userland/pie-bypass' },
+                { label: 'Stack pivot', slug: 'pwn/userland/stack-pivot' },
+                { label: 'ret2csu', slug: 'pwn/userland/ret2csu' },
+                { label: 'SROP', slug: 'pwn/userland/srop' },
+                { label: 'ret2dlresolve', slug: 'pwn/userland/ret2dlresolve' },
+                { label: 'seccomp ба ORW', slug: 'pwn/userland/seccomp-orw' },
+              ]),
             ]},
             { label: 'Heap', items: [
+              ...(hideExperimental ? [] : [
+                { label: 'Heap overflow', slug: 'pwn/userland/heap-overflow' },
+                { label: 'Use-after-free', slug: 'pwn/userland/use-after-free' },
+                { label: 'Double free', slug: 'pwn/userland/double-free' },
+              ]),
               { label: 'tcache poisoning', slug: 'pwn/userland/tcache-poison' },
               ...(hideExperimental ? [] : [
-                { label: 'FSOP', slug: 'pwn/userland/fsop' },
+                { label: 'Unsorted bin leak', slug: 'pwn/userland/unsorted-bin-leak' },
+                { label: 'Safe-linking bypass', slug: 'pwn/userland/safe-linking' },
+                // FSOP (онол) sidebar-т байхгүй; House of Apple 2-оос холбоосоор хүрнэ.
                 { label: 'House of Apple 2', slug: 'pwn/userland/house-of-apple-2' },
               ]),
             ]},
           ]},
           ...(hideExperimental ? [] : [
             { label: 'Kernel', items: [
-              { label: 'ret2usr', slug: 'pwn/kernel/ret2usr' },
-              { label: 'Kernel ROP', slug: 'pwn/kernel/kernel-rop' },
+              { label: 'Stack', items: [
+                { label: 'ret2usr', slug: 'pwn/kernel/ret2usr' },
+                { label: 'Kernel ROP', slug: 'pwn/kernel/kernel-rop' },
+                { label: 'KASLR ба canary', slug: 'pwn/kernel/kaslr-canary' },
+                { label: 'modprobe_path', slug: 'pwn/kernel/modprobe-path' },
+              ]},
+              { label: 'Heap', items: [
+                { label: 'Kernel UAF', slug: 'pwn/kernel/kernel-uaf' },
+                { label: 'msg_msg ба pipe_buffer', slug: 'pwn/kernel/msg-msg' },
+                { label: 'Double fetch', slug: 'pwn/kernel/double-fetch' },
+              ]},
+              { label: 'Container', items: [
+                { label: 'Container escape', slug: 'pwn/kernel/container-escape' },
+              ]},
             ]},
             { label: 'Hypervisor', items: [
               { label: 'VM escape', slug: 'pwn/hypervisor/vm-escape' },
             ]},
           ]),
         ]},
-        // Web, Crypto гэх мэт ангиллыг Pwn-тэй зэрэгцүүлж энд нэмнэ.
+        // Web, Crypto, Reverse, Forensics, Attack-Defense: одоогоор хоосон stub-ууд, production-д харагдахгүй.
+        ...(hideExperimental ? [] : [
+          { label: 'Web', items: [
+            { label: 'Server-side', items: [
+                { label: "SQL injection", slug: 'web/server-side/sqli' },
+                { label: "Command injection", slug: 'web/server-side/command-injection' },
+                { label: "Path traversal ба LFI", slug: 'web/server-side/path-traversal' },
+                { label: "SSTI", slug: 'web/server-side/ssti' },
+                { label: "SSRF", slug: 'web/server-side/ssrf' },
+                { label: "XXE", slug: 'web/server-side/xxe' },
+                { label: "Insecure deserialization", slug: 'web/server-side/deserialization' },
+                { label: "File upload", slug: 'web/server-side/file-upload' },
+            ]},
+            { label: 'Client-side', items: [
+                { label: "XSS", slug: 'web/client-side/xss' },
+                { label: "CSRF", slug: 'web/client-side/csrf' },
+            ]},
+            { label: 'Auth', items: [
+                { label: "JWT", slug: 'web/auth/jwt' },
+                { label: "IDOR ба access control", slug: 'web/auth/idor' },
+            ]},
+          ]},
+          { label: 'Crypto', items: [
+            { label: 'Classical', items: [
+                { label: "Сонгодог шифр", slug: 'crypto/classical/classical-ciphers' },
+                { label: "XOR", slug: 'crypto/classical/xor' },
+            ]},
+            { label: 'RSA', items: [
+                { label: "RSA-ийн үндэс", slug: 'crypto/rsa/rsa-basics' },
+                { label: "Жижиг e", slug: 'crypto/rsa/rsa-small-e' },
+                { label: "Common modulus", slug: 'crypto/rsa/rsa-common-modulus' },
+                { label: "Wiener attack", slug: 'crypto/rsa/rsa-wiener' },
+                { label: "n-ийг задлах", slug: 'crypto/rsa/rsa-factoring' },
+            ]},
+            { label: 'Symmetric', items: [
+                { label: "ECB oracle", slug: 'crypto/symmetric/ecb-oracle' },
+                { label: "CBC bit flipping", slug: 'crypto/symmetric/cbc-bit-flipping' },
+                { label: "Padding oracle", slug: 'crypto/symmetric/padding-oracle' },
+            ]},
+            { label: 'Hash', items: [
+                { label: "Hash length extension", slug: 'crypto/hash/length-extension' },
+            ]},
+          ]},
+          { label: 'Reverse', items: [
+            { label: 'Basics', items: [
+                { label: "Static analysis", slug: 'reverse/basics/static-analysis' },
+                { label: "Dynamic analysis", slug: 'reverse/basics/dynamic-analysis' },
+            ]},
+            { label: 'Techniques', items: [
+                { label: "Anti-debugging", slug: 'reverse/techniques/anti-debug' },
+                { label: "Obfuscation", slug: 'reverse/techniques/obfuscation' },
+                { label: "VM crackme", slug: 'reverse/techniques/vm-crackme' },
+            ]},
+            { label: 'Platforms', items: [
+                { label: "Python bytecode", slug: 'reverse/platforms/python-bytecode' },
+                { label: "Java ба .NET", slug: 'reverse/platforms/jvm-dotnet' },
+                { label: "Android APK", slug: 'reverse/platforms/android-apk' },
+            ]},
+          ]},
+          { label: 'Forensics', items: [
+            { label: 'File', items: [
+                { label: "File carving", slug: 'forensics/file/file-carving' },
+                { label: "Steganography", slug: 'forensics/file/steganography' },
+            ]},
+            { label: 'Network', items: [
+                { label: "PCAP analysis", slug: 'forensics/network/pcap-analysis' },
+            ]},
+            { label: 'Memory', items: [
+                { label: "Memory forensics", slug: 'forensics/memory/memory-forensics' },
+            ]},
+            { label: 'Disk', items: [
+                { label: "Disk image", slug: 'forensics/disk/disk-image' },
+            ]},
+          ]},
+          { label: 'Attack-Defense', items: [
+            { label: 'Basics', items: [
+                { label: "Attack-Defense гэж юу вэ", slug: 'attack-defense/basics/overview' },
+                { label: "Бэлтгэл", slug: 'attack-defense/basics/preparation' },
+            ]},
+            { label: 'Defense', items: [
+                { label: "Service patching", slug: 'attack-defense/defense/service-patching' },
+                { label: "Traffic monitoring", slug: 'attack-defense/defense/traffic-monitoring' },
+                { label: "Backup ба restore", slug: 'attack-defense/defense/backup-restore' },
+            ]},
+            { label: 'Attack', items: [
+                { label: "Exploit automation", slug: 'attack-defense/attack/exploit-automation' },
+                { label: "Flag submission", slug: 'attack-defense/attack/flag-submission' },
+            ]},
+          ]},
+        ]),
       ],
     }),
   ],
